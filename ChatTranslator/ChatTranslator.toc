@@ -1,0 +1,42 @@
+## Interface: 11402
+## Title: Chat-Translator
+## Notes: Type in your own language, send in English. English chat gets a line in your language underneath. /ct
+## Version: 0.8.8
+## Author: Adam5288
+## IconTexture: Interface\AddOns\ChatTranslator\Media\logo
+## AddonCompartmentFunc: ChatTranslator_CompartmentClick
+## SavedVariables: ChatTranslatorDB
+## X-License: Code: All Rights Reserved. Dictionary data: CC BY-SA 4.0 / MPL 2.0, see LICENSES.md
+
+# Load order is a contract: every file below may use what the files above it define and nothing else.
+# The dictionaries are NOT here: each language is a LoadOnDemand addon ChatTranslator_<locale>
+# (docs/SPEC-0.1.md section 2), loaded by Core\Packs.lua when it is needed.
+
+# --- namespace and strings ---------------------------------------------------
+Core\Namespace.lua
+Locales\Locale.lua
+
+# --- pure Lua engine (Widgets.lua: the panel's drawn controls; it reads only Namespace and Locale) -----
+Core\Utf8.lua
+Core\Script.lua
+Core\Engine.lua
+Core\Fit.lua
+Core\Widgets.lua
+
+# --- Raven: EzWoW glossary overlays + CN->EN->RU pivot (GPLv3 data from EzWoW-ChatTranslator) ---
+Data\EzWoW_ZH.lua
+Data\EzWoW_TR_ru.lua
+Core\Pivot.lua
+
+# --- chat UI -------------------------------------------------------------------
+Core\Options.lua
+Core\Packs.lua
+Core\Incoming.lua
+Core\Outgoing.lua
+Core\Indicator.lua
+Core\Minimap.lua
+Core\Bubbles.lua
+Core\Panel.lua
+Core\Both.lua
+Core\History.lua
+Core\Init.lua

@@ -1,0 +1,8 @@
+<Bindings>
+  <Binding name="CHATTRANSLATOR_TOGGLE_OUT" header="CHATTRANSLATOR" category="ADDONS">
+    ChatTranslator.Outgoing.Toggle()
+  </Binding>
+  <Binding name="CHATTRANSLATOR_PANEL" category="ADDONS">
+    ChatTranslator.Panel.Toggle()
+  </Binding>
+</Bindings>

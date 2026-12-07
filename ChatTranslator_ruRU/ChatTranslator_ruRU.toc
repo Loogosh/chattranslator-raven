@@ -1,0 +1,24 @@
+## Interface: 11402
+## Title: Chat-Translator - Russian
+## Notes: Russian dictionary and UI for Chat-Translator. Loaded when needed.
+## Version: 0.8.8
+## Author: Adam5288
+## IconTexture: Interface\AddOns\ChatTranslator\Media\logo
+## LoadOnDemand: 1
+## Dependencies: ChatTranslator
+## X-License: Dictionary data CC BY-SA 4.0 (OpenRussian), see LICENSES.md
+
+# Language pack (docs/SPEC-0.1.md section 9). Locale.lua first, then Meta.lua, then the other Data files,
+# then the SlangForm hook (case forms of the game words) and the Reorder hook (the English shape of a verb).
+Locale.lua
+Data\Meta.lua
+Data\Slang.lua
+Data\Phrases.lua
+Data\Lemmas.lua
+Data\Forms.lua
+Data\Forms2.lua
+Data\Forms3.lua
+Data\EnRu.lua
+Data\Grammar.lua
+Morph.lua
+Reorder.lua

@@ -1,0 +1,11 @@
+Chat-Translator
+Copyright (c) 2026 Adam5288. All Rights Reserved.
+
+Code: the files of the ChatTranslator folder, and the Locale.lua and hook files (Morph.lua, Segment.lua) of the
+ChatTranslator_<locale> language packs, are All Rights Reserved. You may download and use the addon to play
+World of Warcraft. Copying, modifying or redistributing the code requires the author's written permission.
+
+Dictionary data: the Data folders of the language packs are NOT covered by this notice. They are derived from
+Wiktionary (via kaikki.org), OpenRussian, CC-CEDICT and kengdic and stay under their own licences
+(CC BY-SA 4.0, and MPL 2.0 for ChatTranslator_koKR/Data/Kengdic.lua). See LICENSES.md in this folder and in
+each language pack, and the header of every Data file.
