@@ -2014,7 +2014,9 @@ function Engine.Translate(text, fromLang, toLang)
       out = out + 1; buf[out] = g or tok.text
       if wantRec then rec[out] = { k = "o", src = tok.text } end
       i = i + 1
-    elseif toEn and tok.kind == "sep" then
+    elseif tok.kind == "sep" then
+      -- Fold fullwidth/CJK punct on EVERY direction. CN players type English with ，；
+      -- asciiPunct used to run only for toEn, so en→ru left U+FF0C and ElvUI fonts drew □.
       local s = asciiPunct(tok.text, tokens[i - 1], tokens[i + 1])
       -- a gloss that is itself a question ("실화냐" -> "for real?") and the "?" the player typed after it:
       -- one "?" ("실화냐?" -> "for real?", not "for real??"); the same for "!". A word token never holds a
@@ -2045,6 +2047,10 @@ function Engine.Translate(text, fromLang, toLang)
   end
   local translated = concat(buf, "", 1, out)
   for k = 1, out do buf[k] = nil end
+  -- Final fold: catch fullwidth that sat inside non-sep tokens or pack glosses.
+  if find(translated, "[\227\239]") then
+    translated = string.gsub(translated, "[\227\239][\128-\191][\128-\191]", WIDE_PUNCT)
+  end
   if toEn then translated = tidyPunct(translated) end
   stats.changed = translated ~= text
   return translated, stats

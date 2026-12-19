@@ -1,6 +1,6 @@
 # Chat-Translator for Raven
 
-Package: `ChatTranslator` + `ChatTranslator_ruRU` + `ChatTranslator_zhCN` · Interface **11402** · Version **0.8.8**
+Package: `ChatTranslator` + `ChatTranslator_ruRU` + `ChatTranslator_zhCN` · Interface **11402** · Version **0.8.10**
 
 ## About
 

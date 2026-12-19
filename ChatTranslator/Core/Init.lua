@@ -49,7 +49,10 @@ frame:SetScript("OnEvent", function(self, event, arg1)
   if event == "ADDON_LOADED" then
     if arg1 == ADDON then
       CT.Options.ApplyDefaults()
-      self:UnregisterEvent("ADDON_LOADED")
+      -- Hook ElvUI history ASAP (before PLAYER_LOGIN DisplayChatHistory if possible).
+      if CT.History and CT.History.OnAddonLoaded then CT.History.OnAddonLoaded(arg1) end
+    elseif arg1 == "ElvUI" then
+      if CT.History and CT.History.OnAddonLoaded then CT.History.OnAddonLoaded(arg1) end
     end
   elseif event == "PLAYER_LOGIN" then
     if type(ChatTranslatorDB) ~= "table" then CT.Options.ApplyDefaults() end

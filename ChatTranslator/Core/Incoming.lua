@@ -72,46 +72,6 @@ end
 -- lineIDs — those IDs collide with live chat after /reload and glue foreign glosses under new lines.
 Incoming.historyReplay = false
 
--- Live gloss stash for ElvUI SaveChatHistory -> ChatHistoryLog[54] (Core/History.lua).
-local glossByLineID = {}
-local lastGloss = nil
-
-function Incoming.NoteGlossForSave(lineID, event, text, playerName, glossLine)
-  if type(glossLine) ~= "string" or glossLine == "" then return end
-  if lineID ~= nil then glossByLineID[lineID] = glossLine end
-  lastGloss = {
-    lineID = lineID,
-    event = event,
-    text = text,
-    player = playerName,
-    gloss = glossLine,
-    t = (GetTime and GetTime()) or 0,
-  }
-end
-
--- Take a stashed gloss for the chat line ElvUI just saved (match lineID, else last event/text).
-function Incoming.TakeGlossForSave(event, text, playerName, lineID)
-  local gloss
-  if lineID ~= nil and glossByLineID[lineID] then
-    gloss = glossByLineID[lineID]
-    glossByLineID[lineID] = nil
-  end
-  if not gloss and lastGloss and lastGloss.event == event and lastGloss.text == text
-     and (((GetTime and GetTime()) or 0) - (lastGloss.t or 0)) < 2 then
-    if not playerName or not lastGloss.player or lastGloss.player == playerName then
-      gloss = lastGloss.gloss
-    end
-  end
-  if lastGloss and lastGloss.event == event and lastGloss.text == text then
-    lastGloss = nil
-  end
-  return gloss
-end
-
-function Incoming.ClearGlossStash()
-  glossByLineID, lastGloss = {}, nil
-end
-
 -------------------------------------------------------------------------------
 -- Rendering (SPEC 6.4)
 -------------------------------------------------------------------------------
@@ -393,7 +353,6 @@ local function OwnMessage(chatFrame, text, lineID, ...)
   local mark = (type(ls.lang) == "string" and ls.lang ~= "" and ls.lang ~= "en") and string.upper(string.sub(ls.lang, 1, 2)) or nil
   local glossLine = ChatTranslator.GlossHead(mark) .. ls.original
   local entry = Remember(lineID, { line = glossLine, frames = {} })
-  Incoming.NoteGlossForSave(lineID, curEvent, text, nil, glossLine)
   return Render(chatFrame, entry, text, ...)
 end
 
@@ -435,7 +394,8 @@ function Incoming.Filter(chatFrame, event, ...)
         channelIndex, channelBaseName, languageID, lineID, guid = ...
   curEvent, curIndex = event, channelIndex
   -- ElvUI history replay: never translate / never cache (lineID collision with live chat).
-  if Incoming.historyReplay then return end
+  -- ElvUI_ChatHistoryReplay is set inside CH:DisplayChatHistory (no PLAYER_LOGIN race).
+  if Incoming.historyReplay or _G.ElvUI_ChatHistoryReplay then return end
   -- 1. the master switch (0.3) and the inbound switch
   if not ChatTranslatorDB or ChatTranslatorDB.enabled == false or not ChatTranslatorDB.inbound then return end
   -- 2. secret values: silent (SPEC 6.2)
@@ -489,7 +449,6 @@ function Incoming.Filter(chatFrame, event, ...)
     end
     local glossLine = ChatTranslator.GlossHead() .. "[" .. orig.lang .. "] " .. Incoming.Plain(orig.original)
     entry = Remember(lineID, { line = glossLine, frames = {} })
-    Incoming.NoteGlossForSave(lineID, event, text, playerName, glossLine)
     return Render(chatFrame, entry, ...)
   end
   -- the sender's name is known from now on, before this line is read (0.7.7)
@@ -521,7 +480,6 @@ function Incoming.Filter(chatFrame, event, ...)
   local mark = string.upper(string.sub((from ~= "en") and from or to, 1, 2))
   local glossLine = ChatTranslator.GlossHead(mark) .. gloss
   entry = Remember(lineID, { line = glossLine, frames = {} })
-  Incoming.NoteGlossForSave(lineID, event, text, playerName, glossLine)
   if stats.unknownList then ChatTranslator.RememberUnknown(stats.unknownList) end
   -- a language read for an English reader counts as in use: its pack comes back at the next login (0.7.6)
   if from ~= "en" and ChatTranslator.Packs and ChatTranslator.Packs.MarkUsed then ChatTranslator.Packs.MarkUsed(from) end
