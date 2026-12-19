@@ -1,7 +1,7 @@
 ## Interface: 11402
 ## Title: Chat-Translator - Russian
 ## Notes: Russian dictionary and UI for Chat-Translator. Loaded when needed.
-## Version: 0.8.8
+## Version: 0.8.11
 ## Author: Adam5288
 ## IconTexture: Interface\AddOns\ChatTranslator\Media\logo
 ## LoadOnDemand: 1

@@ -1,7 +1,7 @@
 ## Interface: 11402
 ## Title: Chat-Translator
 ## Notes: Type in your own language, send in English. English chat gets a line in your language underneath. /ct
-## Version: 0.8.10
+## Version: 0.8.11
 ## Author: Adam5288
 ## IconTexture: Interface\AddOns\ChatTranslator\Media\logo
 ## AddonCompartmentFunc: ChatTranslator_CompartmentClick
